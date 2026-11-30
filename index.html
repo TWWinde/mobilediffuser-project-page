@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261130">
+<link rel="stylesheet" href="styles.css?v=20261130b">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -33,7 +33,6 @@
     <a href="#video">Video</a>
     <a href="#reseed">ReSeed</a>
     <a href="#performance">Performance</a>
-    <a href="#findings">Findings</a>
     <a href="#start">Get started</a>
   </nav>
   <a class="btn btn--ghost btn--sm" href="https://github.com/TWWinde/MobileDiffuser/tree/MCL" target="_blank" rel="noopener">
@@ -364,31 +363,8 @@
   </div>
 </section>
 
-<!-- ───────────── Findings ───────────── -->
-<section class="section" id="findings">
-  <div class="wrap">
-    <p class="kicker">Negative results, kept</p>
-    <h2>What did <em>not</em> make it faster.</h2>
-    <p class="section__lede">Everything below was measured on the phone. Rewriting the same attention maths does not help; removing computation without retraining breaks a 4-step student.</p>
-    <div class="findings">
-      <ul class="nolist reveal">
-        <li><b>W8A8 activations</b><span class="mono">199 ms vs 207 ms</span></li>
-        <li><b>ANE-native <code>(B,C,1,S)</code> conv layout</b><span class="mono">249 ms · slower</span></li>
-        <li><b>Per-head split einsum</b><span class="mono">192 ms · same</span></li>
-        <li><b>Chunks aligned to image/text boundary</b><span class="mono">194 ms · same</span></li>
-        <li><b>All 25 stages resident</b><span class="mono">killed after 24 loads</span></li>
-        <li><b>2 × 2 KV pooling, all blocks</b><span class="mono">2.9× faster · LPIPS 0.82</span></li>
-      </ul>
-      <figure class="reveal">
-        <img src="assets/kv-pooling.webp" alt="Grid comparing exact attention with key-value pooled attention variants; pooled variants look foggy or blocky" width="1600" height="1200" loading="lazy">
-        <figcaption>Training-free KV downsampling on the 4-step model. Columns: exact · 2×2 all · 4×4 all · 2×2 first 12 · 2×2 last 12 · with mass correction (3). Fast on the ANE, but the image falls apart — cheaper attention has to be trained in.</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
 <!-- ───────────── Gallery ───────────── -->
-<section class="section section--alt" id="gallery">
+<section class="section" id="gallery">
   <div class="wrap">
     <p class="kicker">Samples</p>
     <h2>Generated with Core ML on the Neural Engine.</h2>
