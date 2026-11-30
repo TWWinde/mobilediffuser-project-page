@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MobileDiffuser: Running Multi-Billion-Parameter Diffusion Transformers at 1024×1024 on the iPhone Neural Engine</title>
-<meta name="description" content="Open-source iOS app running FLUX.2 Klein and distilled SD3 Medium fully on device with Core ML on the Apple Neural Engine. FLUX.2 Klein 1024px in 22 s with mixed-resolution sampling; SD3 Medium: 512px in 9.4 s, 1024px in 31 s on iPhone 15 Pro, with ReSeed seed diversity for about 0.2% extra time.">
+<meta name="description" content="Open-source iOS app running FLUX.2 Klein and distilled SD3 Medium fully on device with Core ML on the Apple Neural Engine. FLUX.2 Klein 1024px in 22 s with mixed-resolution sampling; SD3 Medium: 512px in 9.4 s, 1024px in 31 s on iPhone 15 Pro, with ReSeed seed diversity for about 0.2% extra time. Wan2.2 TI2V-5B text-to-video: 81 frames at 832×480 in about 110 s.">
 <meta property="og:title" content="MobileDiffuser: Running Multi-Billion-Parameter Diffusion Transformers at 1024×1024 on the iPhone Neural Engine">
-<meta property="og:description" content="1024px in 31 s, 512px in 9.4 s, ~146 MB peak app memory. Fully on device, free and open source, no sign-up.">
+<meta property="og:description" content="1024px in 31 s, 512px in 9.4 s, ~146 MB peak app memory. Fully on device, free and open source, no sign-up. Now also video: Wan2.2 TI2V-5B, 81 frames in about 110 s.">
 <meta property="og:image" content="https://twwinde.github.io/mobilediffuser-project-page/assets/og.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261115b">
+<link rel="stylesheet" href="styles.css?v=20261130">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -30,6 +30,7 @@
     <a href="#pipeline">Pipeline</a>
     <a href="#hires">1024</a>
     <a href="#klein">FLUX.2 Klein</a>
+    <a href="#video">Video</a>
     <a href="#reseed">ReSeed</a>
     <a href="#performance">Performance</a>
     <a href="#findings">Findings</a>
@@ -50,7 +51,7 @@
     <div class="hero__copy">
       <p class="eyebrow"><span class="dot"></span>Free · No sign-up · Open source · iOS · Core ML · Apple Neural Engine</p>
       <h1>Large diffusion models, <em>entirely on your iPhone.</em></h1>
-      <p class="lede">MobileDiffuser runs <strong>FLUX.2 Klein</strong> and a distilled <strong>SD3 Medium</strong> on the Neural Engine — text encoder, denoiser and VAE, no server, no GPU fallback. On an iPhone&nbsp;15&nbsp;Pro: SD3 Medium at 512&nbsp;px in <strong>9.4&nbsp;s</strong> and 1024&nbsp;px in <strong>31&nbsp;s</strong>, FLUX.2 Klein at 1024&nbsp;px in <strong>22&nbsp;s</strong> with mixed-resolution sampling, in about 220&nbsp;MB of app memory.</p>
+      <p class="lede">MobileDiffuser runs <strong>FLUX.2 Klein</strong> and a distilled <strong>SD3 Medium</strong> on the Neural Engine — text encoder, denoiser and VAE, no server, no GPU fallback. On an iPhone&nbsp;15&nbsp;Pro: SD3 Medium at 512&nbsp;px in <strong>9.4&nbsp;s</strong> and 1024&nbsp;px in <strong>31&nbsp;s</strong>, FLUX.2 Klein at 1024&nbsp;px in <strong>22&nbsp;s</strong> with mixed-resolution sampling, in about 220&nbsp;MB of app memory. It now also generates video: Wan2.2 TI2V-5B, 81 frames at 832&nbsp;×&nbsp;480 in about <strong>110&nbsp;s</strong>.</p>
       <div class="cta">
         <a class="btn btn--primary" href="https://github.com/TWWinde/MobileDiffuser/tree/MCL" target="_blank" rel="noopener">View the code</a>
         <a class="btn btn--ghost" href="https://huggingface.co/Wenwu2000/MobileDiffuser-SD3-medium" target="_blank" rel="noopener">🤗 Core ML models</a>
@@ -223,6 +224,51 @@
   </div>
 </section>
 
+<!-- ───────────── Video (Wan2.2) ───────────── -->
+<section class="section section--alt" id="video">
+  <div class="wrap">
+    <p class="kicker">Video, on device</p>
+    <h2>A 5B video model in three steps. <em>81 frames on the Neural Engine.</em></h2>
+    <p class="section__lede">Wan2.2 TI2V-5B with the public three-step FastWan2.2 weights, converted as released — nothing retrained. The umT5-XXL text encoder, 30 transformer blocks and a tiny decoder are 59 Core ML stages that run on the ANE one at a time. One clip is 81 frames at 832&nbsp;×&nbsp;480 — 3.4&nbsp;s at 24&nbsp;fps — in about 110&nbsp;s on an iPhone&nbsp;15&nbsp;Pro, in about 410&nbsp;MB of app memory.</p>
+
+    <div class="clips">
+      <figure class="clip reveal">
+        <video muted loop playsinline preload="none" poster="assets/wan22/retriever.webp" width="832" height="480" aria-label="Generated clip: a golden retriever running through a field of sunflowers at sunset"><source src="assets/wan22/retriever.mp4" type="video/mp4"></video>
+        <figcaption>“A golden retriever runs through a field of sunflowers at sunset, cinematic lighting, slow motion, shallow depth of field.”</figcaption>
+      </figure>
+      <figure class="clip reveal">
+        <video muted loop playsinline preload="none" poster="assets/wan22/coffee.webp" width="832" height="480" aria-label="Generated clip: a cup of hot coffee on a wooden table by a window, steam rising"><source src="assets/wan22/coffee.mp4" type="video/mp4"></video>
+        <figcaption>“A cup of hot coffee on a wooden table by a window, steam rising in the morning light, a gentle camera push-in.”</figcaption>
+      </figure>
+      <figure class="clip reveal">
+        <video muted loop playsinline preload="none" poster="assets/wan22/fox.webp" width="832" height="480" aria-label="Generated clip: a red fox walking across a snowy forest clearing at dawn"><source src="assets/wan22/fox.mp4" type="video/mp4"></video>
+        <figcaption>“A red fox walks across a snowy forest clearing at dawn, soft golden light, gentle snowfall, the camera follows slowly.”</figcaption>
+      </figure>
+      <figure class="clip reveal">
+        <video muted loop playsinline preload="none" poster="assets/wan22/egret.webp" width="832" height="480" aria-label="Generated clip: a white egret standing by a misty lake in the early morning, green hills in the distance"><source src="assets/wan22/egret.mp4" type="video/mp4"></video>
+        <figcaption><span lang="zh">“一只白鹭站在清晨的湖边,水面上有薄雾,远处是青山,镜头缓慢推近。”</span><span class="clip__gloss">A white egret stands by a lake in the early morning, thin mist on the water, green hills in the distance, the camera slowly pushes in.</span></figcaption>
+      </figure>
+    </div>
+    <p class="clips__note">Generated on the iPhone 15 Pro; the Mac’s Neural Engine returns bit-identical frames. Decoded with the tiny taew2_2 decoder. One clip format, text to video only, and a decoder weaker than the Wan2.2 VAE — quality was checked by eye on four prompts, not benchmarked.</p>
+
+    <ol class="fixes fixes--row">
+      <li class="reveal"><span class="mono">01</span><div><h3>8,190 tokens per pass</h3><p>About twice the image tokens of a 1024&nbsp;px FLUX.2 Klein image. Attention stays exact in <b>64 query chunks</b>, so each chunk’s score tensor is about 50&nbsp;MB; in single-block probes, 73–100&nbsp;MB chunks ran 1.4–2.3× slower. The FFN is split into seven 2048-wide pieces.</p></div></li>
+      <li class="reveal"><span class="mono">02</span><div><h3>483 rows of padding</h3><p>Wan pads the prompt to 512 text rows; for a 29-token prompt 483 are the same padding row, and cross-attention over them was inaccurate on the ANE. Keeping one padding row with the score bias log(512&nbsp;−&nbsp;L) is exact. Block-0 error: <b>1.63e-2 → 2.13e-3</b>.</p></div></li>
+      <li class="reveal"><span class="mono">03</span><div><h3>A text encoder beyond half precision</h3><p>The umT5 residual stream reaches 4e5, far past fp16’s 65,504. Each layer stage returns only its update, divided by 1024; the app keeps the running sum in fp32 on the CPU. The result is within the noise of official bf16 inference.</p></div></li>
+    </ol>
+
+    <div class="probe reveal">
+      <div class="probe__head"><h3>Wan2.2 · 81 frames · 3 steps in the app</h3><span class="mono">iPhone 15 Pro · iOS 18.5 · warm</span></div>
+      <div class="bars">
+        <div class="bar"><span>Text encoder (umT5)</span><div class="bar__track"><i style="--w:3%"></i></div><b class="mono">2.9 s</b></div>
+        <div class="bar bar--good"><span>Denoiser, 3 steps</span><div class="bar__track"><i style="--w:96%"></i></div><b class="mono">100.5 s</b></div>
+        <div class="bar"><span>Decoder, 81 frames</span><div class="bar__track"><i style="--w:1%"></i></div><b class="mono">0.7 s</b></div>
+      </div>
+      <p class="probe__note">104.5 s for this run, 114.2 s for the next one. Every output pulled from the phone equals the Mac Neural Engine output bit for bit; a Mac M4 Pro takes 56 s. The first run compiles the 59 stages on the phone — about 20 minutes, once, and the app has to stay in the foreground. The 10.9 GB of Core ML files are converted locally and copied to the phone; they are not an in-app download.</p>
+    </div>
+  </div>
+</section>
+
 <!-- ───────────── ReSeed ───────────── -->
 <section class="section" id="reseed">
   <div class="wrap">
@@ -310,9 +356,10 @@
           <tr><td>SD3-M 4-step</td><td>1024</td><td class="mono">0.7 s</td><td class="mono">25.2 s</td><td class="mono">5.4 s</td><td class="mono">~31 s</td><td class="mono">~146 MB</td></tr>
           <tr><td>FLUX.2 Klein 4-step</td><td>1024</td><td class="mono">1.7 s</td><td class="mono">34–38 s</td><td class="mono">4.6 s</td><td class="mono">~41–45 s</td><td class="mono">~230 MB</td></tr>
           <tr><td>FLUX.2 Klein <span class="pill">mixed 512 → 1024</span></td><td>1024</td><td class="mono">1.7 s</td><td class="mono">16.5 s</td><td class="mono">4.3 s</td><td class="mono">~22.5 s</td><td class="mono">~220 MB</td></tr>
+          <tr><td>Wan2.2 TI2V-5B 3-step <span class="pill">video</span></td><td>81 frames · 832 × 480</td><td class="mono">2.9 s</td><td class="mono">100.5 s</td><td class="mono">0.7 s</td><td class="mono">~110 s</td><td class="mono">~410 MB</td></tr>
         </tbody>
       </table>
-      <p class="table-note">iOS 18.5, ANE-first. The first run after install also compiles the stages on device, once (about 45 s for SD3 Medium at 1024, about 3 minutes for FLUX.2 Klein); cached afterwards.</p>
+      <p class="table-note">iOS 18.5, ANE-first. The first run after install also compiles the stages on device, once (about 45 s for SD3 Medium at 1024, about 3 minutes for FLUX.2 Klein, about 20 minutes for Wan2.2); cached afterwards. For Wan2.2 the VAE column is the tiny taew2_2 video decoder; the total is 104.5 and 114.2 s in two warm runs.</p>
     </div>
   </div>
 </section>
@@ -371,8 +418,8 @@ open MobileDiffuser.xcodeproj
       <ul class="req reveal">
         <li><b>Device</b><span>iPhone 15 Pro or newer recommended</span></li>
         <li><b>OS / tools</b><span>iOS 18.2+, Xcode 16.2+</span></li>
-        <li><b>Models</b><span>~2.9 GB per SD3 Medium folder, 7.5 GB for FLUX.2 Klein, downloaded in-app</span></li>
-        <li><b>Reproduce</b><span>Conversion, probe and validation tools in <code>tools/</code>; notes in <code>docs/ANE_1024.md</code>, <code>docs/FLUX2_KLEIN.md</code>, <code>docs/RESEED.md</code></span></li>
+        <li><b>Models</b><span>~2.9 GB per SD3 Medium folder, 7.5 GB for FLUX.2 Klein, downloaded in-app. Wan2.2 (10.9 GB) is converted locally and copied to the phone</span></li>
+        <li><b>Reproduce</b><span>Conversion, probe and validation tools in <code>tools/</code>; notes in <code>docs/ANE_1024.md</code>, <code>docs/FLUX2_KLEIN.md</code>, <code>docs/WAN22.md</code>, <code>docs/RESEED.md</code></span></li>
       </ul>
     </div>
 
@@ -381,6 +428,7 @@ open MobileDiffuser.xcodeproj
       <a class="link reveal" href="https://huggingface.co/Wenwu2000/MobileDiffuser-SD3-medium" target="_blank" rel="noopener"><span>Core ML resources</span><b>Wenwu2000/MobileDiffuser-SD3-medium</b><i>↗</i></a>
       <a class="link reveal" href="https://github.com/TWWinde/MobileDiffuser/blob/MCL/docs/ANE_1024.md" target="_blank" rel="noopener"><span>Write-up</span><b>How 1024 px got onto the Neural Engine</b><i>↗</i></a>
       <a class="link reveal" href="https://github.com/TWWinde/MobileDiffuser/blob/MCL/docs/FLUX2_KLEIN.md" target="_blank" rel="noopener"><span>Write-up</span><b>FLUX.2 Klein on the Neural Engine</b><i>↗</i></a>
+      <a class="link reveal" href="https://github.com/TWWinde/MobileDiffuser/blob/MCL/docs/WAN22.md" target="_blank" rel="noopener"><span>Write-up</span><b>Wan2.2 video on the Neural Engine</b><i>↗</i></a>
       <a class="link reveal" href="https://twwinde.github.io/reseed-project-page/" target="_blank" rel="noopener"><span>Related</span><b>ReSeed project page</b><i>↗</i></a>
       <a class="link reveal" href="https://arxiv.org/abs/2610.37110" target="_blank" rel="noopener"><span>Paper</span><b>ReSeed: A First-Step Bias Restores Lost Diversity in Diffusion Model Distillation</b><i>↗</i></a>
     </div>
@@ -410,11 +458,11 @@ open MobileDiffuser.xcodeproj
 <footer class="footer">
   <div class="wrap footer__grid">
     <div class="brand"><img src="assets/icon.webp" alt="" width="24" height="24"><span>MobileDiffuser</span></div>
-    <p>Code under the MIT License. Model weights keep their upstream licenses (Stable Diffusion 3 Medium: Stability AI Community License; FLUX.2 Klein 4B and Qwen3-4B: Apache-2.0). Built on Apple’s <a href="https://github.com/apple/ml-stable-diffusion" target="_blank" rel="noopener">ml-stable-diffusion</a>.</p>
+    <p>Code under the MIT License. Model weights keep their upstream licenses (Stable Diffusion 3 Medium: Stability AI Community License; FLUX.2 Klein 4B and Qwen3-4B: Apache-2.0; Wan2.2 TI2V-5B, FastWan2.2 and umT5-XXL: Apache-2.0; taew2_2 decoder: MIT). Built on Apple’s <a href="https://github.com/apple/ml-stable-diffusion" target="_blank" rel="noopener">ml-stable-diffusion</a>.</p>
     <p class="footer__meta">Numbers measured on iPhone 15 Pro, iOS 18.5.</p>
   </div>
 </footer>
 
-<script src="app.js?v=20261115b" defer></script>
+<script src="app.js?v=20261130" defer></script>
 </body>
 </html>

@@ -110,6 +110,25 @@
   wire(alphaTabs, (b) => { state.alpha = b.dataset.alpha; });
   wire(promptTabs, (b) => { state.prompt = Number(b.dataset.prompt); preload(state.prompt); });
 
+  // Wan2.2 clips: play only while in view; reduced motion gets native controls, no autoplay
+  const clips = [...document.querySelectorAll(".clip video")];
+  if (reduce || !("IntersectionObserver" in window)) {
+    clips.forEach((v) => { v.controls = true; });
+  } else if (clips.length) {
+    const io3 = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        const v = e.target;
+        if (e.isIntersecting) {
+          const p = v.play();
+          if (p && p.catch) p.catch((err) => { if (err && err.name === "NotAllowedError") v.controls = true; });
+        } else if (!v.paused) {
+          v.pause();
+        }
+      });
+    }, { threshold: 0.5 });
+    clips.forEach((v) => io3.observe(v));
+  }
+
   // Copy buttons
   document.querySelectorAll(".copy").forEach((btn) => {
     btn.addEventListener("click", async () => {
